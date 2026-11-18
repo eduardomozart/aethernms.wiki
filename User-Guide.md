@@ -47,7 +47,7 @@ python main.py
 
 ### `Devices` Tab
 * Import switches via **Import from AirWave...** or click **+ Add Device** to add switches manually (`Device Name`, `IP Address`, `Model`, `Switch OS`, `Group`, `SSH Port`).
-* Use row icons (**`✎`** Edit, **`🗑`** Delete) on each device row. Both **Model** and **Group** dropdowns track values assigned to active devices dynamically.
+* Use row icons (**`✎`** Edit, **`🗑`** Delete) on each device row and filter dynamically by **Device**, **IP Address**, **OS Type**, **Group**, or live **Status**.
 
 ### `Snippets` Tab
 * Browse, filter, **Import Snippet**, **Export Snippet**, edit (**`✎`**), or delete (**`🗑`**) XML command templates.

@@ -1,6 +1,6 @@
 # Localization & Transifex Workflow
 
-`pssh-ui` supports multiple UI languages via standard **GNU gettext / Babel** message catalogs configured for **Transifex**.
+`pssh-ui` supports multiple UI languages via standard **GNU gettext / Babel** message catalogs managed on **[Transifex](https://app.transifex.com/eduardomozart/pssh-ui/)**.
 
 ---
 
@@ -64,7 +64,7 @@ git:
       translation_files_expression: locales/<lang>/LC_MESSAGES/pssh_ui.po
 ```
 
-When connected via the **Transifex GitHub Integration**, Transifex monitors `locales/pssh_ui.pot` in the repository and opens Pull Requests containing updated `locales/<lang>/LC_MESSAGES/pssh_ui.po` catalogs automatically.
+When connected via the **[Transifex](https://app.transifex.com/eduardomozart/pssh-ui/)** GitHub Integration, Transifex monitors `locales/pssh_ui.pot` in the repository and opens Pull Requests containing updated `locales/<lang>/LC_MESSAGES/pssh_ui.po` catalogs automatically.
 
 Every push to `main` touching Python source files (`pssh_ui/**/*.py`, `main.py`) or `babel.cfg` automatically triggers `.github/workflows/updatepot.yml`, re-extracts `locales/pssh_ui.pot` with Babel, and commits any string or location changes (ignoring timestamp-only diffs).
 

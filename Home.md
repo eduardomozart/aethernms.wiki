@@ -9,7 +9,7 @@
 * **[User Guide](User-Guide)** — Installation, OS config directories (`%APPDATA%\pssh-ui` & `~/.config/pssh-ui`), `Jobs` / `Snippets` / `Devices` / `Device Models` workflow, circular 4-step wizard, Audit RegEx validation, and per-switch logs.
 * **[Snippets & Variables Reference](Snippets-and-Variables)** — Bundled hierarchical snippet & device model XMLs (extensible without editing source code), `${var|type|regex}` & `${var|["Item 1", "Item 2"]}` templates, and Audit RegEx checks.
 * **[Developer Design Choices](Developer-Design-Choices)** — Architecture, `sv-ttk` Sun-Valley integration, Windows/macOS theme & language detection, `DeviceModel` SSH automation state machine, security decisions, and PyInstaller release workflow.
-* **[Localization & Transifex](Localization-and-Transifex)** — Zero-code `.po` discovery, dynamic Babel native locale labels, `.pot` extraction, and `transifex.yml` Git integration.
+* **[Localization & Transifex](Localization-and-Transifex)** — Zero-code `.po` discovery, dynamic Babel native locale labels, `.pot` extraction, and community translations on **[Transifex](https://app.transifex.com/eduardomozart/pssh-ui/)**.
 
 ---
 
