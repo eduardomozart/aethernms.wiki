@@ -29,8 +29,8 @@ Core logic lives in pure Python modules decoupled from `tkinter`, allowing autom
 
 ## 2. User Data vs Distributed Templates (`pssh_ui/paths.py`)
 
-* **Writable User Data** (`%APPDATA%\pssh-ui` on Windows; `~/.config/pssh-ui` or `$XDG_CONFIG_HOME/pssh-ui` on Linux/macOS): stores `settings.xml`, `session.xml`, and `logs/`, created automatically when missing.
-* **Distributed Templates** (`snippets/` and `model/`): bundled inside the application directory and PyInstaller executable (`--add-data "snippets;snippets" --add-data "model;model"`), plus optional companion `snippets/` and `model/` folders beside frozen executables.
+* **Per-User Directory** (`%APPDATA%\pssh-ui` on Windows; `~/.config/pssh-ui` or `$XDG_CONFIG_HOME/pssh-ui` on Linux/macOS): stores `settings.xml`, `session.xml`, and `logs/`, created automatically when missing. In frozen `.exe` builds, editable `snippets/` and `model/` XML libraries are also seeded here from `_MEIPASS` defaults (`seed_bundled_templates()`) via SHA-256 hash tracking (`.seed_manifest.json`) so unedited defaults auto-update on upgrade, deletions are preserved, and user customizations never get overwritten (`<file>.xml.new` sidecars preserve upstream changes).
+* **Source Mode Templates**: Running directly from source resolves `snippets/` and `model/` to the repository root cleanly.
 * **Zero-Code XML Discovery**: `parse_device_type()` (`CustomOS`) and `discover_device_types()` load any `<DeviceType>` defined in `model/` or `snippets/` XML files dynamically without hardcoding OS enums in the UI. `<Folder>` tags are omitted from XML schemas because subfolder structure is derived directly from directory layout.
 
 ---
@@ -38,9 +38,9 @@ Core logic lives in pure Python modules decoupled from `tkinter`, allowing autom
 ## 3. Visual Design, Settings & About (`Sun-Valley-ttk-theme`)
 
 * **OS Auto Defaults**: Both Theme and Language default to `"auto"` (**Auto (OS Default)**) on Windows and macOS (`pssh_ui/os_integration.py`). Global settings live in `settings.xml` (accessible via **`⚙`**; integer validation blocks decimal timeouts).
-* **Header & About**: Displays the transparent PNG app icon generated in `assets/`, the `"Config & Audit Automation"` subtitle, an **`ⓘ`** dialog showing app metadata + clickable Git URL (`get_repository_url()` parsing `.git/config`), and **`⚙`**.
-* **Circular 4-Step Wizard**: Step headers render crisp numbered circles (`1`–`4`); earlier steps remain clickable to navigate back without advancing ahead. `Snippets *` starts blank (`""`), **Audit and Remediate** reveals **Audit Validation RegEx**, and Step 4 offers a dynamic checkbox to append `<WriteCommand>` (`write memory`) when defined on the active `DeviceModel`.
-* **Row-Level Actions & `Job Details`**: **Jobs**, **Snippets**, **Devices**, and **Device Models** expose inline row icons; **Job Details** highlights **bold** counts, borderless surfaces, and per-row log viewing.
+* **Header & About**: Displays the transparent PNG app icon generated in `assets/` (plus a 9-resolution DIB/PNG `.ico`), the `"Config & Audit Automation"` subtitle, an **`ⓘ`** dialog showing app metadata + clickable Git URL (`get_repository_url()` parsing `.git/config`), and **`⚙`**.
+* **Dynamic Step Wizard**: Step headers render Pillow-supersampled circular badges (`1`–`3` when a template has no variables, expanding dynamically to `1`–`4` with **Parameters** when `${...}` variables exist) using Sun-Valley accent blue (`#0067c0` / `#60cdff`). Switching `Job Type *` (`Config` ↔ `Audit and Remediate`) filters `Snippets *`, closes any open popdown, and resets selection cleanly.
+* **Row-Level Actions, Import/Export & `Job Details`**: **Jobs**, **Snippets** (**Import/Export Snippet**), **Devices**, and **Device Models** (**Import/Export Device Model**) expose inline row icons; **Job Details** highlights **bold** counts, borderless surfaces, and per-row log viewing.
 
 ---
 

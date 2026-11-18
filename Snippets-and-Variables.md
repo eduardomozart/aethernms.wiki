@@ -1,6 +1,6 @@
 # Snippets, Device Models & Variable Templates
 
-All command snippets (`snippets/<vendor>/<os>/*.xml`) and device models (`model/<vendor>/*.xml`) are bundled with the application/executable and discovered dynamically from XML without editing source code. Neither `<Snippet>` nor `<DeviceModel>` XML files include a `<Folder>` tag — the hierarchy is derived directly from their directory path.
+All command snippets (`snippets/<vendor>/<os>/*.xml`) and device models (`model/<vendor>/*.xml`) are shipped with the application, seeded into user config storage (`%APPDATA%\pssh-ui` / `~/.config/pssh-ui`) in packaged `.exe` builds with SHA-256 upgrade tracking, and discovered dynamically from XML without editing source code. Neither `<Snippet>` nor `<DeviceModel>` XML files include a `<Folder>` tag — the hierarchy is derived directly from their directory path.
 
 ---
 
